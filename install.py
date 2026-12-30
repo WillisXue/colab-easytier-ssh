@@ -27,12 +27,12 @@ import zipfile
 APP = "colab-easytier-ssh"
 STATE = Path("/run") / APP
 ROOT = Path("/opt") / APP
-VERSION = "v2.6.4"
+VERSION = "v2.7.2"
 # Pinned upstream GitHub release-asset digests; never fetch a checksum next to
 # an untrusted download and then treat the pair as an authenticity check.
 RELEASES = {VERSION: {
-    "x86_64": "61b659eaedba658fa66fe47d17e1426cdd77e5d02fa15fed447bb4357c09dfd6",
-    "aarch64": "f533ec25a7ea714e09f645615012200278058525795cc3bb690ff011aec1a70f",
+    "x86_64": "5778924eea15fc83f5019cbc26f578bb7d20e9e597c9306244d3561304b1329f",
+    "aarch64": "61e122eb92a778f8128629ebf4e606ba9f16adf1ca734e0b8a120cef0cd22234",
 }}
 FIELDS = {"ET_NETWORK_NAME", "ET_NETWORK_SECRET", "ET_PEERS", "SSH_PUBLIC_KEY",
           "ET_IPV4", "SSH_PORT", "EASYTIER_VERSION"}
@@ -503,7 +503,7 @@ def routes(state):
         proc = run([ROOT / state["version"] / "easytier-cli", "-p",
                     f"127.0.0.1:{state['rpc_port']}", "-o", "json", "peer"], timeout=5)
         parsed = json.loads(proc.stdout)
-        # Upstream 2.6.x emits a JSON list of peer/route objects.
+        # Upstream 2.6.x+ emits a JSON list of peer/route objects.
         pairs = parsed if isinstance(parsed, list) else parsed.get("peer_routes", [])
         # The local row reports the address actually assigned by EasyTier,
         # including DHCP changes. Never synthesize an address for auto mode.

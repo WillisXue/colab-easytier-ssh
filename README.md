@@ -9,7 +9,7 @@
 
 ## 1. Windows 准备
 
-安装并配置 [EasyTier](https://github.com/EasyTier/EasyTier/releases/tag/v2.6.4)，使用你已有的网络名称、密钥和初始连接节点。建议两端先使用 v2.6.4。Windows 使用正常 TUN 模式。Colab 默认由 EasyTier 自动分配虚拟 IPv4，也可以在安装表单中填写固定地址。使用固定地址时，选择与你现有局域网、VPN 不冲突的网段。
+安装并配置 [EasyTier](https://github.com/EasyTier/EasyTier/releases/tag/v2.7.2)，使用你已有的网络名称、密钥和初始连接节点。建议两端先使用 v2.7.2。Windows 使用正常 TUN 模式。Colab 默认由 EasyTier 自动分配虚拟 IPv4，也可以在安装表单中填写固定地址。使用固定地址时，选择与你现有局域网、VPN 不冲突的网段。
 
 在 PowerShell 生成专用 SSH 密钥（已有密钥可以直接使用）：
 
@@ -136,7 +136,7 @@ subprocess.run(
 | `SSH_PUBLIC_KEY` | string | 必填；单行 OpenSSH 公钥 |
 | `ET_IPV4` | string | 默认空，由 EasyTier 自动分配；也可填写固定私网 IPv4 或 CIDR |
 | `SSH_PORT` | integer | 默认 2222 |
-| `EASYTIER_VERSION` | string | 仅接受安装器内置校验清单版本，目前 v2.6.4 |
+| `EASYTIER_VERSION` | string | 仅接受安装器内置校验清单版本，目前 v2.7.2 |
 
 普通参数可以用 `--ipv4`、`--ssh-port`、`--easytier-version` 覆盖。
 
@@ -150,7 +150,7 @@ subprocess.run(
 - EasyTier 启动命令只携带配置路径。原始 stdout/stderr 被丢弃，避免启动配置、异常中的密钥或服务器地址进入 Notebook；代价是没有原始 EasyTier 调试日志。
 - 错误包含字段名、失败步骤、命令名、退出码及系统工具诊断。SSH 公钥注释被移除。默认可显示虚拟 IP、登录用户名和主机公钥指纹，它们用于连接。
 - 运行时 root、被授权的 Notebook 代码仍可读取机密。公网中继可见连接元数据，服务器本身也能知道连接来源；这里保护的是仓库、命令行和输出中的机密，并非向运行平台或中继隐藏一切。
-- Notebook 下载的安装器固定到提交 SHA，并校验内置 SHA-256；EasyTier 固定为 v2.6.4，Linux x86_64/aarch64 发行包哈希写入安装器，不在运行时跟随 `latest`。
+- Notebook 下载的安装器固定到提交 SHA，并校验内置 SHA-256；EasyTier 固定为 v2.7.2，Linux x86_64/aarch64 发行包哈希写入安装器，不在运行时跟随 `latest`。
 - 安装器不提供保活、不绕过 Colab 限制。免费运行时的 SSH 限制、付费余额要求以及运行时寿命仍适用。见 [Colab FAQ](https://research.google.com/colaboratory/faq.html)。
 - P2P 直连受网络环境影响；需要可用的初始连接节点和必要时的中继。此工具不会保证直连，也不会让断开的 Colab 运行时继续提供服务。
 
